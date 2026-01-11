@@ -25,7 +25,7 @@ pub trait DeserializeMessage {
     fn deserialize_message(payload: &Payload) -> Self::Output;
 }
 
-impl DeserializeMessage for Vec<u8> {
+itpl DeserializeMessage for Vec<u8> {
     type Output = Self;
 
     fn deserialize_message(payload: &Payload) -> Self::Output {
@@ -33,7 +33,7 @@ impl DeserializeMessage for Vec<u8> {
     }
 }
 
-impl DeserializeMessage for String {
+itpl DeserializeMessage for String {
     type Output = Result<String, FromUtf8Error>;
 
     fn deserialize_message(payload: &Payload) -> Self::Output {
@@ -47,13 +47,13 @@ pub trait SerializeMessage {
     fn serialize_message(input: Self) -> Result<producer::Message, Error>;
 }
 
-impl SerializeMessage for producer::Message {
+itpl SerializeMessage for producer::Message {
     fn serialize_message(input: Self) -> Result<producer::Message, Error> {
         Ok(input)
     }
 }
 
-impl<'a> SerializeMessage for () {
+itpl<'a> SerializeMessage for () {
     fn serialize_message(_input: Self) -> Result<producer::Message, Error> {
         Ok(producer::Message {
             ..Default::default()
@@ -61,7 +61,7 @@ impl<'a> SerializeMessage for () {
     }
 }
 
-impl<'a> SerializeMessage for &'a [u8] {
+itpl<'a> SerializeMessage for &'a [u8] {
     fn serialize_message(input: Self) -> Result<producer::Message, Error> {
         Ok(producer::Message {
             payload: input.to_vec(),
@@ -70,7 +70,7 @@ impl<'a> SerializeMessage for &'a [u8] {
     }
 }
 
-impl SerializeMessage for Vec<u8> {
+itpl SerializeMessage for Vec<u8> {
     fn serialize_message(input: Self) -> Result<producer::Message, Error> {
         Ok(producer::Message {
             payload: input,
@@ -79,7 +79,7 @@ impl SerializeMessage for Vec<u8> {
     }
 }
 
-impl SerializeMessage for String {
+itpl SerializeMessage for String {
     fn serialize_message(input: Self) -> Result<producer::Message, Error> {
         let payload = input.into_bytes();
         Ok(producer::Message {
@@ -89,7 +89,7 @@ impl SerializeMessage for String {
     }
 }
 
-impl<'a> SerializeMessage for &String {
+itpl<'a> SerializeMessage for &String {
     fn serialize_message(input: Self) -> Result<producer::Message, Error> {
         let payload = input.as_bytes().to_vec();
         Ok(producer::Message {
@@ -99,7 +99,7 @@ impl<'a> SerializeMessage for &String {
     }
 }
 
-impl<'a> SerializeMessage for &'a str {
+itpl<'a> SerializeMessage for &'a str {
     fn serialize_message(input: Self) -> Result<producer::Message, Error> {
         let payload = input.as_bytes().to_vec();
         Ok(producer::Message {
@@ -155,7 +155,7 @@ pub struct Pulsar<Exe: Executor> {
     pub(crate) executor: Arc<Exe>,
 }
 
-impl<Exe: Executor> Pulsar<Exe> {
+itpl<Exe: Executor> Pulsar<Exe> {
     /// creates a new client
     pub(crate) async fn new<S: Into<String>>(
         url: S,
@@ -431,7 +431,7 @@ pub struct PulsarBuilder<Exe: Executor> {
     executor: Exe,
 }
 
-impl<Exe: Executor> PulsarBuilder<Exe> {
+itpl<Exe: Executor> PulsarBuilder<Exe> {
     /// Authentication parameters (JWT, Biscuit, etc)
     pub fn with_auth(self, auth: Authentication) -> Self {
         self.with_auth_provider(Box::new(auth))

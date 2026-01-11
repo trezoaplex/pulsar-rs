@@ -11,7 +11,7 @@ struct TestData {
     data: String,
 }
 
-impl SerializeMessage for TestData {
+itpl SerializeMessage for TestData {
     fn serialize_message(input: Self) -> Result<producer::Message, PulsarError> {
         let payload = serde_json::to_vec(&input).map_err(|e| PulsarError::Custom(e.to_string()))?;
         Ok(producer::Message {
@@ -21,7 +21,7 @@ impl SerializeMessage for TestData {
     }
 }
 
-impl DeserializeMessage for TestData {
+itpl DeserializeMessage for TestData {
     type Output = Result<TestData, serde_json::Error>;
 
     fn deserialize_message(payload: &Payload) -> Self::Output {

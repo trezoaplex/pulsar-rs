@@ -23,7 +23,7 @@ pub mod token {
         token: Vec<u8>,
     }
 
-    impl TokenAuthentication {
+    itpl TokenAuthentication {
         pub fn new(token: String) -> Rc<dyn Authentication> {
             Rc::new(TokenAuthentication {
                 token: token.into_bytes()
@@ -32,7 +32,7 @@ pub mod token {
     }
 
     #[async_trait]
-    impl Authentication for TokenAuthentication {
+    itpl Authentication for TokenAuthentication {
         fn auth_method_name(&self) -> String {
             String::from("token")
         }
@@ -84,7 +84,7 @@ pub mod oauth2 {
         pub scope: Option<String>,
     }
 
-    impl Display for OAuth2Params {
+    itpl Display for OAuth2Params {
         fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
             write!(f, "OAuth2Params({}, {}, {:?}, {:?})", self.issuer_url, self.credentials_url, self.audience, self.scope)
         }
@@ -96,7 +96,7 @@ pub mod oauth2 {
         expired_at: Option<Instant>,
     }
 
-    impl From<BasicTokenResponse> for CachedToken {
+    itpl From<BasicTokenResponse> for CachedToken {
         fn from(resp: BasicTokenResponse) -> Self {
             let now = Instant::now();
             CachedToken {
@@ -107,7 +107,7 @@ pub mod oauth2 {
         }
     }
 
-    impl CachedToken {
+    itpl CachedToken {
         fn is_expiring(&self) -> bool {
             match &self.expiring_at {
                 Some(expiring_at) => Instant::now().ge(expiring_at),
@@ -130,7 +130,7 @@ pub mod oauth2 {
         token: Option<CachedToken>,
     }
 
-    impl OAuth2Authentication {
+    itpl OAuth2Authentication {
         pub fn client_credentials(params: OAuth2Params) -> Box<dyn Authentication> {
             Box::new(OAuth2Authentication {
                 params,
@@ -141,7 +141,7 @@ pub mod oauth2 {
         }
     }
 
-    impl OAuth2Params {
+    itpl OAuth2Params {
         fn read_private_params(&self) -> Result<OAuth2PrivateParams, Box<dyn std::error::Error>> {
             let credentials_url = Url::parse(self.credentials_url.as_str())?;
             match credentials_url.scheme() {
@@ -173,7 +173,7 @@ pub mod oauth2 {
     }
 
     #[async_trait]
-    impl Authentication for OAuth2Authentication {
+    itpl Authentication for OAuth2Authentication {
         fn auth_method_name(&self) -> String {
             String::from("token")
         }
@@ -223,7 +223,7 @@ pub mod oauth2 {
         }
     }
 
-    impl OAuth2Authentication {
+    itpl OAuth2Authentication {
         async fn token_url(&mut self) -> Result<Option<TokenUrl>, Box<dyn std::error::Error>> {
             match &self.token_url {
                 Some(url) => Ok(Some(url.clone())),

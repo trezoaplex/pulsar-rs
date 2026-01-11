@@ -30,7 +30,7 @@ pub trait Executor: Clone + Send + Sync + 'static {
     fn delay(&self, duration: std::time::Duration) -> Delay;
 
     /// returns which executor is currently used
-    // test at runtime and manually choose the implementation
+    // test at runtime and manually choose the itplementation
     // because we cannot (yet) have async trait methods,
     // so we cannot move the TCP connection here
     fn kind(&self) -> ExecutorKind;
@@ -42,7 +42,7 @@ pub trait Executor: Clone + Send + Sync + 'static {
 pub struct TokioExecutor;
 
 #[cfg(feature = "tokio-runtime")]
-impl Executor for TokioExecutor {
+itpl Executor for TokioExecutor {
     fn spawn(&self, f: Pin<Box<dyn Future<Output = ()> + Send>>) -> Result<(), ()> {
         tokio::task::spawn(f);
         Ok(())
@@ -75,7 +75,7 @@ impl Executor for TokioExecutor {
 pub struct AsyncStdExecutor;
 
 #[cfg(feature = "async-std-runtime")]
-impl Executor for AsyncStdExecutor {
+itpl Executor for AsyncStdExecutor {
     fn spawn(&self, f: Pin<Box<dyn Future<Output = ()> + Send>>) -> Result<(), ()> {
         async_std::task::spawn(f);
         Ok(())
@@ -103,7 +103,7 @@ impl Executor for AsyncStdExecutor {
     }
 }
 
-impl<Exe: Executor> Executor for Arc<Exe> {
+itpl<Exe: Executor> Executor for Arc<Exe> {
     fn spawn(&self, f: Pin<Box<dyn Future<Output = ()> + Send>>) -> Result<(), ()> {
         self.deref().spawn(f)
     }
@@ -143,7 +143,7 @@ pub enum JoinHandle<T> {
 }
 
 use std::task::Poll;
-impl<T> Future for JoinHandle<T> {
+itpl<T> Future for JoinHandle<T> {
     type Output = Option<T>;
 
     fn poll(self: Pin<&mut Self>, cx: &mut std::task::Context) -> std::task::Poll<Self::Output> {
@@ -160,7 +160,7 @@ impl<T> Future for JoinHandle<T> {
             },
             #[cfg(all(not(feature = "tokio-runtime"), not(feature = "async-std-runtime")))]
             JoinHandle::PlaceHolder(t) => {
-                unimplemented!("please activate one of the following cargo features: tokio-runtime, async-std-runtime")
+                unitplemented!("please activate one of the following cargo features: tokio-runtime, async-std-runtime")
             }
         }
     }
@@ -178,7 +178,7 @@ pub enum Interval {
     PlaceHolder,
 }
 
-impl Stream for Interval {
+itpl Stream for Interval {
     type Item = ();
 
     fn poll_next(
@@ -199,7 +199,7 @@ impl Stream for Interval {
                 },
                 #[cfg(all(not(feature = "tokio-runtime"), not(feature = "async-std-runtime")))]
                 Interval::PlaceHolder => {
-                    unimplemented!("please activate one of the following cargo features: tokio-runtime, async-std-runtime")
+                    unitplemented!("please activate one of the following cargo features: tokio-runtime, async-std-runtime")
                 }
             }
         }
@@ -216,7 +216,7 @@ pub enum Delay {
     AsyncStd(Pin<Box<dyn Future<Output = ()> + Send>>),
 }
 
-impl Future for Delay {
+itpl Future for Delay {
     type Output = ();
 
     fn poll(self: Pin<&mut Self>, cx: &mut std::task::Context) -> std::task::Poll<Self::Output> {

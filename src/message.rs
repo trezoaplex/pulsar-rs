@@ -8,7 +8,7 @@ use nom::{
     number::streaming::{be_u16, be_u32},
     IResult,
 };
-use prost::{self, Message as ImplProtobuf};
+use prost::{self, Message as ItplProtobuf};
 use std::convert::TryFrom;
 use std::io::Cursor;
 
@@ -31,7 +31,7 @@ pub struct Message {
     pub payload: Option<Payload>,
 }
 
-impl Message {
+itpl Message {
     /// returns the message's RequestKey if present
     pub fn request_key(&self) -> Option<RequestKey> {
         match &self.command {
@@ -219,7 +219,7 @@ impl Message {
 pub struct Codec;
 
 #[cfg(feature = "tokio-runtime")]
-impl tokio_util::codec::Encoder<Message> for Codec {
+itpl tokio_util::codec::Encoder<Message> for Codec {
     type Error = ConnectionError;
 
     fn encode(&mut self, item: Message, dst: &mut BytesMut) -> Result<(), ConnectionError> {
@@ -235,7 +235,7 @@ impl tokio_util::codec::Encoder<Message> for Codec {
         let total_size = command_size + metadata_size + payload_size + header_size - 4;
         let mut buf = Vec::with_capacity(total_size + 4);
 
-        // Simple command frame
+        // Sitple command frame
         buf.put_u32(total_size as u32);
         buf.put_u32(command_size as u32);
         item.command.encode(&mut buf)?;
@@ -267,7 +267,7 @@ impl tokio_util::codec::Encoder<Message> for Codec {
 }
 
 #[cfg(feature = "tokio-runtime")]
-impl tokio_util::codec::Decoder for Codec {
+itpl tokio_util::codec::Decoder for Codec {
     type Item = Message;
     type Error = ConnectionError;
 
@@ -322,7 +322,7 @@ impl tokio_util::codec::Decoder for Codec {
 }
 
 #[cfg(feature = "async-std-runtime")]
-impl asynchronous_codec::Encoder for Codec {
+itpl asynchronous_codec::Encoder for Codec {
     type Item = Message;
     type Error = ConnectionError;
 
@@ -339,7 +339,7 @@ impl asynchronous_codec::Encoder for Codec {
         let total_size = command_size + metadata_size + payload_size + header_size - 4;
         let mut buf = Vec::with_capacity(total_size + 4);
 
-        // Simple command frame
+        // Sitple command frame
         buf.put_u32(total_size as u32);
         buf.put_u32(command_size as u32);
         item.command.encode(&mut buf)?;
@@ -371,7 +371,7 @@ impl asynchronous_codec::Encoder for Codec {
 }
 
 #[cfg(feature = "async-std-runtime")]
-impl asynchronous_codec::Decoder for Codec {
+itpl asynchronous_codec::Decoder for Codec {
     type Item = Message;
     type Error = ConnectionError;
 
@@ -519,7 +519,7 @@ pub(crate) fn parse_batched_message(
     Ok(result)
 }
 
-impl BatchedMessage {
+itpl BatchedMessage {
     pub(crate) fn serialize(&self, w: &mut Vec<u8>) {
         w.put_u32(self.metadata.encoded_len() as u32);
         let _ = self.metadata.encode(w);
@@ -531,10 +531,10 @@ impl BatchedMessage {
 pub mod proto {
     include!(concat!(env!("OUT_DIR"), "/pulsar.proto.rs"));
 
-    //trait implementations used in Consumer::unacked_messages
-    impl std::cmp::Eq for MessageIdData {}
+    //trait itplementations used in Consumer::unacked_messages
+    itpl std::cmp::Eq for MessageIdData {}
 
-    impl std::hash::Hash for MessageIdData {
+    itpl std::hash::Hash for MessageIdData {
          fn hash<H: std::hash::Hasher>(&self, state: &mut H) {
              self.ledger_id.hash(state);
              self.entry_id.hash(state);
@@ -546,7 +546,7 @@ pub mod proto {
     }
 }
 
-impl TryFrom<i32> for proto::base_command::Type {
+itpl TryFrom<i32> for proto::base_command::Type {
     type Error = ();
 
     fn try_from(value: i32) -> Result<Self, ()> {
@@ -590,13 +590,13 @@ impl TryFrom<i32> for proto::base_command::Type {
     }
 }
 
-impl From<prost::EncodeError> for ConnectionError {
+itpl From<prost::EncodeError> for ConnectionError {
     fn from(e: prost::EncodeError) -> Self {
         ConnectionError::Encoding(e.to_string())
     }
 }
 
-impl From<prost::DecodeError> for ConnectionError {
+itpl From<prost::DecodeError> for ConnectionError {
     fn from(e: prost::DecodeError) -> Self {
         ConnectionError::Decoding(e.to_string())
     }
@@ -610,7 +610,7 @@ mod tests {
     use tokio_util::codec::{Decoder, Encoder};
 
     #[test]
-    fn parse_simple_command() {
+    fn parse_sitple_command() {
         let input: &[u8] = &[
             0x00, 0x00, 0x00, 0x22, 0x00, 0x00, 0x00, 0x1E, 0x08, 0x02, 0x12, 0x1A, 0x0A, 0x10,
             0x32, 0x2E, 0x30, 0x2E, 0x31, 0x2D, 0x69, 0x6E, 0x63, 0x75, 0x62, 0x61, 0x74, 0x69,

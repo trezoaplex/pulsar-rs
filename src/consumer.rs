@@ -62,7 +62,7 @@ pub struct ConsumerOptions {
     pub initial_position: InitialPosition,
 }
 
-impl ConsumerOptions {
+itpl ConsumerOptions {
     /// within options, sets the priority level
     pub fn with_priority_level(mut self, priority_level: i32) -> Self {
         self.priority_level = Some(priority_level);
@@ -117,12 +117,12 @@ pub enum InitialPosition {
     Latest,
 }
 
-impl Default for InitialPosition {
+itpl Default for InitialPosition {
     fn default() -> Self {
         InitialPosition::Latest
     }
 }
-impl From<InitialPosition> for i32 {
+itpl From<InitialPosition> for i32 {
     fn from(i: InitialPosition) -> Self {
         match i {
             InitialPosition::Earliest => 1,
@@ -168,7 +168,7 @@ impl From<InitialPosition> for i32 {
 pub struct Consumer<T: DeserializeMessage, Exe: Executor> {
     inner: InnerConsumer<T, Exe>,
 }
-impl<T: DeserializeMessage, Exe: Executor> Consumer<T, Exe> {
+itpl<T: DeserializeMessage, Exe: Executor> Consumer<T, Exe> {
     /// creates a [ConsumerBuilder] from a client instance
     pub fn builder(pulsar: &Pulsar<Exe>) -> ConsumerBuilder<Exe> {
         ConsumerBuilder::new(pulsar)
@@ -217,7 +217,7 @@ impl<T: DeserializeMessage, Exe: Executor> Consumer<T, Exe> {
     }
 
     /// seek currently destroys the existing consumer and creates a new one
-    /// this is how java and cpp pulsar client implement this feature mainly because
+    /// this is how java and cpp pulsar client itplement this feature mainly because
     /// there are many minor problems with flushing existing messages and receiving new ones
     pub async fn seek(
         &mut self,
@@ -410,7 +410,7 @@ impl<T: DeserializeMessage, Exe: Executor> Consumer<T, Exe> {
 }
 
 //TODO: why does T need to be 'static?
-impl<T: DeserializeMessage + 'static, Exe: Executor> Stream for Consumer<T, Exe> {
+itpl<T: DeserializeMessage + 'static, Exe: Executor> Stream for Consumer<T, Exe> {
     type Item = Result<Message<T>, Error>;
 
     fn poll_next(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> {
@@ -442,7 +442,7 @@ pub(crate) struct TopicConsumer<T: DeserializeMessage, Exe: Executor> {
     messages_received: u64,
 }
 
-impl<T: DeserializeMessage, Exe: Executor> TopicConsumer<T, Exe> {
+itpl<T: DeserializeMessage, Exe: Executor> TopicConsumer<T, Exe> {
     async fn new(
         client: Pulsar<Exe>,
         topic: String,
@@ -740,7 +740,7 @@ impl<T: DeserializeMessage, Exe: Executor> TopicConsumer<T, Exe> {
     }
 }
 
-impl<T: DeserializeMessage, Exe: Executor> Stream for TopicConsumer<T, Exe> {
+itpl<T: DeserializeMessage, Exe: Executor> Stream for TopicConsumer<T, Exe> {
     type Item = Result<Message<T>, Error>;
 
     fn poll_next(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> {
@@ -784,7 +784,7 @@ pub(crate) enum EngineMessage<Exe: Executor> {
     GetConnection(oneshot::Sender<Arc<Connection<Exe>>>),
 }
 
-impl<Exe: Executor> ConsumerEngine<Exe> {
+itpl<Exe: Executor> ConsumerEngine<Exe> {
     fn new(
         client: Pulsar<Exe>,
         connection: Arc<Connection<Exe>>,
@@ -858,7 +858,7 @@ impl<Exe: Executor> ConsumerEngine<Exe> {
 
             let mut f = match messages_or_ack_f.take() {
                 None => {
-                    // we need these complicated steps to select on two streams of different types,
+                    // we need these cotplicated steps to select on two streams of different types,
                     // while being able to store it in the ConsumerEngine object (biggest issue),
                     // and replacing messages_rx when we reconnect, and considering that engine_rx is
                     // not clonable.
@@ -1335,7 +1335,7 @@ struct BatchedMessageIterator {
     current_index: u32,
 }
 
-impl BatchedMessageIterator {
+itpl BatchedMessageIterator {
     fn new(message_id: proto::MessageIdData, payload: Payload) -> Result<Self, ConnectionError> {
         let total_messages = payload
             .metadata
@@ -1353,7 +1353,7 @@ impl BatchedMessageIterator {
     }
 }
 
-impl Iterator for BatchedMessageIterator {
+itpl Iterator for BatchedMessageIterator {
     type Item = (proto::MessageIdData, Payload);
 
     fn next(&mut self) -> Option<Self::Item> {
@@ -1408,7 +1408,7 @@ pub struct ConsumerBuilder<Exe: Executor> {
     topic_refresh: Option<Duration>,
 }
 
-impl<Exe: Executor> ConsumerBuilder<Exe> {
+itpl<Exe: Executor> ConsumerBuilder<Exe> {
     /// Creates a new [ConsumerBuilder] from an existing client instance
     pub fn new(pulsar: &Pulsar<Exe>) -> Self {
         ConsumerBuilder {
@@ -1553,7 +1553,7 @@ impl<Exe: Executor> ConsumerBuilder<Exe> {
 
         if consumer_name.is_none() {
             let s: String = (0..8)
-                .map(|_| rand::thread_rng().sample(Alphanumeric))
+                .map(|_| rand::thread_rng().satple(Alphanumeric))
                 .map(|c| c as char)
                 .collect();
             consumer_name = Some(format!("consumer_{}", s));
@@ -1592,7 +1592,7 @@ impl<Exe: Executor> ConsumerBuilder<Exe> {
         };
         let subscription = subscription.unwrap_or_else(|| {
             let s: String = (0..8)
-                .map(|_| rand::thread_rng().sample(Alphanumeric))
+                .map(|_| rand::thread_rng().satple(Alphanumeric))
                 .map(|c| c as char)
                 .collect();
             let subscription = format!("sub_{}", s);
@@ -1693,7 +1693,7 @@ impl<Exe: Executor> ConsumerBuilder<Exe> {
     }
 }
 
-/// the complete configuration of a consumer
+/// the cotplete configuration of a consumer
 #[derive(Debug, Clone, Default)]
 pub(crate) struct ConsumerConfig {
     /// subscription name
@@ -1725,7 +1725,7 @@ struct MultiTopicConsumer<T: DeserializeMessage, Exe: Executor> {
     pulsar: Pulsar<Exe>,
     consumers: BTreeMap<String, Pin<Box<TopicConsumer<T, Exe>>>>,
     topics: VecDeque<String>,
-    #[allow(clippy::type_complexity)]
+    #[allow(clippy::type_cotplexity)]
     new_consumers:
         Option<Pin<Box<dyn Future<Output = Result<Vec<TopicConsumer<T, Exe>>, Error>> + Send>>>,
     refresh: Pin<Box<dyn Stream<Item = ()> + Send>>,
@@ -1735,7 +1735,7 @@ struct MultiTopicConsumer<T: DeserializeMessage, Exe: Executor> {
     disc_last_message_received: Option<DateTime<Utc>>,
 }
 
-impl<T: DeserializeMessage, Exe: Executor> MultiTopicConsumer<T, Exe> {
+itpl<T: DeserializeMessage, Exe: Executor> MultiTopicConsumer<T, Exe> {
     fn topics(&self) -> Vec<String> {
         self.topics.iter().map(|s| s.to_string()).collect()
     }
@@ -1935,7 +1935,7 @@ pub struct Message<T> {
     _phantom: PhantomData<T>,
 }
 
-impl<T> Message<T> {
+itpl<T> Message<T> {
     /// Pulsar metadata for the message
     pub fn metadata(&self) -> &MessageMetadata {
         &self.payload.metadata
@@ -1951,14 +1951,14 @@ impl<T> Message<T> {
         self.payload.metadata.partition_key.clone()
     }
 }
-impl<T: DeserializeMessage> Message<T> {
+itpl<T: DeserializeMessage> Message<T> {
     /// directly deserialize a message
     pub fn deserialize(&self) -> T::Output {
         T::deserialize_message(&self.payload)
     }
 }
 
-impl<T: DeserializeMessage, Exe: Executor> Debug for MultiTopicConsumer<T, Exe> {
+itpl<T: DeserializeMessage, Exe: Executor> Debug for MultiTopicConsumer<T, Exe> {
     fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
         write!(
             f,
@@ -1968,7 +1968,7 @@ impl<T: DeserializeMessage, Exe: Executor> Debug for MultiTopicConsumer<T, Exe> 
     }
 }
 
-impl<T: 'static + DeserializeMessage, Exe: Executor> Stream for MultiTopicConsumer<T, Exe> {
+itpl<T: 'static + DeserializeMessage, Exe: Executor> Stream for MultiTopicConsumer<T, Exe> {
     type Item = Result<Message<T>, Error>;
 
     fn poll_next(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> {
@@ -2057,7 +2057,7 @@ mod tests {
         msg: u32,
     }
 
-    impl<'a> SerializeMessage for &'a TestData {
+    itpl<'a> SerializeMessage for &'a TestData {
         fn serialize_message(input: Self) -> Result<producer::Message, Error> {
             let payload = serde_json::to_vec(&input).map_err(|e| Error::Custom(e.to_string()))?;
             Ok(producer::Message {
@@ -2067,7 +2067,7 @@ mod tests {
         }
     }
 
-    impl DeserializeMessage for TestData {
+    itpl DeserializeMessage for TestData {
         type Output = Result<TestData, serde_json::Error>;
 
         fn deserialize_message(payload: &Payload) -> Self::Output {
@@ -2075,7 +2075,7 @@ mod tests {
         }
     }
 
-    pub static MULTI_LOGGER: crate::tests::SimpleLogger = crate::tests::SimpleLogger {
+    pub static MULTI_LOGGER: crate::tests::SitpleLogger = crate::tests::SitpleLogger {
         tag: "multi_consumer",
     };
     #[tokio::test]
@@ -2186,7 +2186,7 @@ mod tests {
 
         let message = TestData {
             topic: std::iter::repeat(())
-                .map(|()| rand::thread_rng().sample(Alphanumeric) as char)
+                .map(|()| rand::thread_rng().satple(Alphanumeric) as char)
                 .take(8)
                 .map(|c| c as char)
                 .collect(),

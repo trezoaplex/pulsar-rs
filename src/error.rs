@@ -16,31 +16,31 @@ pub enum Error {
     Executor,
 }
 
-impl From<ConnectionError> for Error {
+itpl From<ConnectionError> for Error {
     fn from(err: ConnectionError) -> Self {
         Error::Connection(err)
     }
 }
 
-impl From<ConsumerError> for Error {
+itpl From<ConsumerError> for Error {
     fn from(err: ConsumerError) -> Self {
         Error::Consumer(err)
     }
 }
 
-impl From<ProducerError> for Error {
+itpl From<ProducerError> for Error {
     fn from(err: ProducerError) -> Self {
         Error::Producer(err)
     }
 }
 
-impl From<ServiceDiscoveryError> for Error {
+itpl From<ServiceDiscoveryError> for Error {
     fn from(err: ServiceDiscoveryError) -> Self {
         Error::ServiceDiscovery(err)
     }
 }
 
-impl fmt::Display for Error {
+itpl fmt::Display for Error {
     fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
         match self {
             Error::Connection(e) => write!(f, "Connection error: {}", e),
@@ -54,7 +54,7 @@ impl fmt::Display for Error {
     }
 }
 
-impl std::error::Error for Error {
+itpl std::error::Error for Error {
     fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
         match self {
             Error::Connection(e) => e.source(),
@@ -85,25 +85,25 @@ pub enum ConnectionError {
     Shutdown,
 }
 
-impl From<io::Error> for ConnectionError {
+itpl From<io::Error> for ConnectionError {
     fn from(err: io::Error) -> Self {
         ConnectionError::Io(err)
     }
 }
 
-impl From<native_tls::Error> for ConnectionError {
+itpl From<native_tls::Error> for ConnectionError {
     fn from(err: native_tls::Error) -> Self {
         ConnectionError::Tls(err)
     }
 }
 
-impl From<AuthenticationError> for ConnectionError {
+itpl From<AuthenticationError> for ConnectionError {
     fn from(err: AuthenticationError) -> Self {
         ConnectionError::Authentication(err)
     }
 }
 
-impl fmt::Display for ConnectionError {
+itpl fmt::Display for ConnectionError {
     fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
         match self {
             ConnectionError::Io(e) => write!(f, "{}", e),
@@ -127,7 +127,7 @@ impl fmt::Display for ConnectionError {
     }
 }
 
-impl std::error::Error for ConnectionError {
+itpl std::error::Error for ConnectionError {
     fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
         match self {
             ConnectionError::Io(e) => Some(e),
@@ -146,19 +146,19 @@ pub enum ConsumerError {
     BuildError,
 }
 
-impl From<ConnectionError> for ConsumerError {
+itpl From<ConnectionError> for ConsumerError {
     fn from(err: ConnectionError) -> Self {
         ConsumerError::Connection(err)
     }
 }
 
-impl From<io::Error> for ConsumerError {
+itpl From<io::Error> for ConsumerError {
     fn from(err: io::Error) -> Self {
         ConsumerError::Io(err)
     }
 }
 
-impl From<futures::channel::mpsc::SendError> for ConsumerError {
+itpl From<futures::channel::mpsc::SendError> for ConsumerError {
     fn from(err: futures::channel::mpsc::SendError) -> Self {
         if err.is_full() {
             ConsumerError::ChannelFull
@@ -168,7 +168,7 @@ impl From<futures::channel::mpsc::SendError> for ConsumerError {
     }
 }
 
-impl fmt::Display for ConsumerError {
+itpl fmt::Display for ConsumerError {
     fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
         match self {
             ConsumerError::Connection(e) => write!(f, "Connection error: {}", e),
@@ -187,7 +187,7 @@ impl fmt::Display for ConsumerError {
     }
 }
 
-impl std::error::Error for ConsumerError {
+itpl std::error::Error for ConsumerError {
     fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
         match self {
             ConsumerError::Connection(e) => Some(e),
@@ -207,19 +207,19 @@ pub enum ProducerError {
     Fenced,
 }
 
-impl From<ConnectionError> for ProducerError {
+itpl From<ConnectionError> for ProducerError {
     fn from(err: ConnectionError) -> Self {
         ProducerError::Connection(err)
     }
 }
 
-impl From<io::Error> for ProducerError {
+itpl From<io::Error> for ProducerError {
     fn from(err: io::Error) -> Self {
         ProducerError::Io(err)
     }
 }
 
-impl fmt::Display for ProducerError {
+itpl fmt::Display for ProducerError {
     fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
         match self {
             ProducerError::Connection(e) => write!(f, "Connection error: {}", e),
@@ -254,7 +254,7 @@ impl fmt::Display for ProducerError {
     }
 }
 
-impl fmt::Debug for ProducerError {
+itpl fmt::Debug for ProducerError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             ProducerError::Connection(e) => write!(f, "Connection({:?})", e),
@@ -279,7 +279,7 @@ impl fmt::Debug for ProducerError {
     }
 }
 
-impl std::error::Error for ProducerError {
+itpl std::error::Error for ProducerError {
     fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
         match self {
             ProducerError::Connection(e) => Some(e),
@@ -306,13 +306,13 @@ pub enum ServiceDiscoveryError {
     Dummy,
 }
 
-impl From<ConnectionError> for ServiceDiscoveryError {
+itpl From<ConnectionError> for ServiceDiscoveryError {
     fn from(err: ConnectionError) -> Self {
         ServiceDiscoveryError::Connection(err)
     }
 }
 
-impl fmt::Display for ServiceDiscoveryError {
+itpl fmt::Display for ServiceDiscoveryError {
     fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
         match self {
             ServiceDiscoveryError::Connection(e) => write!(f, "Connection error: {}", e),
@@ -328,7 +328,7 @@ impl fmt::Display for ServiceDiscoveryError {
     }
 }
 
-impl std::error::Error for ServiceDiscoveryError {
+itpl std::error::Error for ServiceDiscoveryError {
     fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
         match self {
             ServiceDiscoveryError::Connection(e) => Some(e),
@@ -342,7 +342,7 @@ pub enum AuthenticationError {
     Custom(String),
 }
 
-impl fmt::Display for AuthenticationError {
+itpl fmt::Display for AuthenticationError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             AuthenticationError::Custom(m) => write!(f, "authentication error [{}]", m),
@@ -350,7 +350,7 @@ impl fmt::Display for AuthenticationError {
     }
 }
 
-impl std::error::Error for AuthenticationError {}
+itpl std::error::Error for AuthenticationError {}
 
 #[derive(Clone)]
 pub(crate) struct SharedError {
@@ -358,7 +358,7 @@ pub(crate) struct SharedError {
     error: Arc<Mutex<Option<ConnectionError>>>,
 }
 
-impl SharedError {
+itpl SharedError {
     pub fn new() -> SharedError {
         SharedError {
             error_set: Arc::new(AtomicBool::new(false)),

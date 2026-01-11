@@ -12,7 +12,7 @@ struct TestData {
     data: String,
 }
 
-impl DeserializeMessage for TestData {
+itpl DeserializeMessage for TestData {
     type Output = Result<TestData, serde_json::Error>;
 
     fn deserialize_message(payload: &Payload) -> Self::Output {

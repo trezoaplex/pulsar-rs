@@ -16,7 +16,7 @@ pub struct Reader<T: DeserializeMessage, Exe: Executor> {
     pub(crate) state: Option<State<T>>,
 }
 
-impl<T: DeserializeMessage + 'static, Exe: Executor> Unpin for Reader<T, Exe> {}
+itpl<T: DeserializeMessage + 'static, Exe: Executor> Unpin for Reader<T, Exe> {}
 
 pub enum State<T: DeserializeMessage> {
     PollingConsumer,
@@ -26,7 +26,7 @@ pub enum State<T: DeserializeMessage> {
     ),
 }
 
-impl<T: DeserializeMessage + 'static, Exe: Executor> Stream for Reader<T, Exe> {
+itpl<T: DeserializeMessage + 'static, Exe: Executor> Stream for Reader<T, Exe> {
     type Item = Result<Message<T>, Error>;
 
     fn poll_next(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> {
@@ -77,7 +77,7 @@ impl<T: DeserializeMessage + 'static, Exe: Executor> Stream for Reader<T, Exe> {
     }
 }
 
-impl<T: DeserializeMessage, Exe: Executor> Reader<T, Exe> {
+itpl<T: DeserializeMessage, Exe: Executor> Reader<T, Exe> {
     // this is totally useless as calling ConsumerBuilder::new(&pulsar_client)
     // does just the same
     /*

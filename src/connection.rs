@@ -65,7 +65,7 @@ pub struct Authentication {
 }
 
 #[async_trait]
-impl crate::authentication::Authentication for Authentication {
+itpl crate::authentication::Authentication for Authentication {
     fn auth_method_name(&self) -> String {
         self.name.clone()
     }
@@ -91,7 +91,7 @@ pub(crate) struct Receiver<S: Stream<Item = Result<Message, ConnectionError>>> {
     ping: Option<oneshot::Sender<()>>,
 }
 
-impl<S: Stream<Item = Result<Message, ConnectionError>>> Receiver<S> {
+itpl<S: Stream<Item = Result<Message, ConnectionError>>> Receiver<S> {
     pub fn new(
         inbound: S,
         outbound: mpsc::UnboundedSender<Message>,
@@ -113,7 +113,7 @@ impl<S: Stream<Item = Result<Message, ConnectionError>>> Receiver<S> {
     }
 }
 
-impl<S: Stream<Item = Result<Message, ConnectionError>>> Future for Receiver<S> {
+itpl<S: Stream<Item = Result<Message, ConnectionError>>> Future for Receiver<S> {
     type Output = Result<(), ()>;
 
     fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
@@ -236,13 +236,13 @@ impl<S: Stream<Item = Result<Message, ConnectionError>>> Future for Receiver<S> 
 #[derive(Clone)]
 pub struct SerialId(Arc<AtomicUsize>);
 
-impl Default for SerialId {
+itpl Default for SerialId {
     fn default() -> Self {
         SerialId(Arc::new(AtomicUsize::new(0)))
     }
 }
 
-impl SerialId {
+itpl SerialId {
     pub fn new() -> Self {
         Self::default()
     }
@@ -263,7 +263,7 @@ pub struct ConnectionSender<Exe: Executor> {
     operation_timeout: Duration,
 }
 
-impl<Exe: Executor> ConnectionSender<Exe> {
+itpl<Exe: Executor> ConnectionSender<Exe> {
     pub(crate) fn new(
         tx: mpsc::UnboundedSender<Message>,
         registrations: mpsc::UnboundedSender<Register>,
@@ -637,7 +637,7 @@ pub struct Connection<Exe: Executor> {
     sender: ConnectionSender<Exe>,
 }
 
-impl<Exe: Executor> Connection<Exe> {
+itpl<Exe: Executor> Connection<Exe> {
     pub async fn new(
         url: Url,
         auth_data: Option<Arc<Mutex<Box<dyn crate::authentication::Authentication>>>>,
@@ -801,7 +801,7 @@ impl<Exe: Executor> Connection<Exe> {
             }
             #[cfg(not(feature = "tokio-runtime"))]
             ExecutorKind::Tokio => {
-                unimplemented!("the tokio-runtime cargo feature is not active");
+                unitplemented!("the tokio-runtime cargo feature is not active");
             }
             #[cfg(feature = "async-std-runtime")]
             ExecutorKind::AsyncStd => {
@@ -845,7 +845,7 @@ impl<Exe: Executor> Connection<Exe> {
             }
             #[cfg(not(feature = "async-std-runtime"))]
             ExecutorKind::AsyncStd => {
-                unimplemented!("the async-std-runtime cargo feature is not active");
+                unitplemented!("the async-std-runtime cargo feature is not active");
             }
         }
     }
@@ -969,7 +969,7 @@ impl<Exe: Executor> Connection<Exe> {
     }
 }
 
-impl<Exe: Executor> Drop for Connection<Exe> {
+itpl<Exe: Executor> Drop for Connection<Exe> {
     fn drop(&mut self) {
         trace!("dropping connection {} for {}", self.id, self.url);
         if let Some(shutdown) = self.sender.receiver_shutdown.take() {

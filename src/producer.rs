@@ -26,7 +26,7 @@ type ProducerName = String;
 /// the server's load, the send receipt could come much later after sending it
 pub struct SendFuture(pub(crate) oneshot::Receiver<Result<CommandSendReceipt, Error>>);
 
-impl Future for SendFuture {
+itpl Future for SendFuture {
     type Output = Result<CommandSendReceipt, Error>;
 
     fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
@@ -98,7 +98,7 @@ pub(crate) struct ProducerMessage {
     pub deliver_at_time: ::std::option::Option<i64>,
 }
 
-impl From<Message> for ProducerMessage {
+itpl From<Message> for ProducerMessage {
     fn from(m: Message) -> Self {
         ProducerMessage {
             payload: m.payload,
@@ -116,7 +116,7 @@ impl From<Message> for ProducerMessage {
 /// Configuration options for producers
 #[derive(Clone, Default)]
 pub struct ProducerOptions {
-    /// end to end message encryption (not implemented yet)
+    /// end to end message encryption (not itplemented yet)
     pub encrypted: Option<bool>,
     /// user defined properties added to all messages
     pub metadata: BTreeMap<String, String>,
@@ -156,7 +156,7 @@ pub struct MultiTopicProducer<Exe: Executor> {
     name: Option<String>,
 }
 
-impl<Exe: Executor> MultiTopicProducer<Exe> {
+itpl<Exe: Executor> MultiTopicProducer<Exe> {
     /// producer options
     pub fn options(&self) -> &ProducerOptions {
         &self.options
@@ -233,7 +233,7 @@ pub struct Producer<Exe: Executor> {
     inner: ProducerInner<Exe>,
 }
 
-impl<Exe: Executor> Producer<Exe> {
+itpl<Exe: Executor> Producer<Exe> {
     /// creates a producer builder from a client instance
     pub fn builder(pulsar: &Pulsar<Exe>) -> ProducerBuilder<Exe> {
         ProducerBuilder::new(pulsar)
@@ -366,7 +366,7 @@ struct PartitionedProducer<Exe: Executor> {
     options: ProducerOptions,
 }
 
-impl<Exe: Executor> PartitionedProducer<Exe> {
+itpl<Exe: Executor> PartitionedProducer<Exe> {
     pub fn next(&mut self) -> &mut TopicProducer<Exe> {
         self.producers.rotate_left(1);
         self.producers.front_mut().unwrap()
@@ -389,7 +389,7 @@ struct TopicProducer<Exe: Executor> {
     options: ProducerOptions,
 }
 
-impl<Exe: Executor> TopicProducer<Exe> {
+itpl<Exe: Executor> TopicProducer<Exe> {
     pub(crate) async fn from_connection<S: Into<String>>(
         client: Pulsar<Exe>,
         mut connection: Arc<Connection<Exe>>,
@@ -422,7 +422,7 @@ impl<Exe: Executor> TopicProducer<Exe> {
             Some(CompressionType::Snappy) => {
                 #[cfg(not(feature = "snap"))]
                 return Err(Error::Custom("cannot create a producer with Snappy compression because the 'snap' cargo feature is not active".to_string()));
-            } //Some() => unimplemented!(),
+            } //Some() => unitplemented!(),
         };
 
         let producer_name: ProducerName;
@@ -646,7 +646,7 @@ impl<Exe: Executor> TopicProducer<Exe> {
             None | Some(CompressionType::None) => message,
             Some(CompressionType::Lz4) => {
                 #[cfg(not(feature = "lz4"))]
-                return unimplemented!();
+                return unitplemented!();
 
                 #[cfg(feature = "lz4")]
                 {
@@ -662,7 +662,7 @@ impl<Exe: Executor> TopicProducer<Exe> {
             }
             Some(CompressionType::Zlib) => {
                 #[cfg(not(feature = "flate2"))]
-                return unimplemented!();
+                return unitplemented!();
 
                 #[cfg(feature = "flate2")]
                 {
@@ -679,7 +679,7 @@ impl<Exe: Executor> TopicProducer<Exe> {
             }
             Some(CompressionType::Zstd) => {
                 #[cfg(not(feature = "zstd"))]
-                return unimplemented!();
+                return unitplemented!();
 
                 #[cfg(feature = "zstd")]
                 {
@@ -692,7 +692,7 @@ impl<Exe: Executor> TopicProducer<Exe> {
             }
             Some(CompressionType::Snappy) => {
                 #[cfg(not(feature = "snap"))]
-                return unimplemented!();
+                return unitplemented!();
 
                 #[cfg(feature = "snap")]
                 {
@@ -872,7 +872,7 @@ pub struct ProducerBuilder<Exe: Executor> {
     producer_options: Option<ProducerOptions>,
 }
 
-impl<Exe: Executor> ProducerBuilder<Exe> {
+itpl<Exe: Executor> ProducerBuilder<Exe> {
     /// creates a new ProducerBuilder from a client
     pub fn new(pulsar: &Pulsar<Exe>) -> Self {
         ProducerBuilder {
@@ -970,7 +970,7 @@ struct Batch {
     pub length: u32,
     // put it in a mutex because the design of Producer requires an immutable TopicProducer,
     // so we cannot have a mutable Batch in a send_raw(&mut self, ...)
-    #[allow(clippy::type_complexity)]
+    #[allow(clippy::type_cotplexity)]
     pub storage: Mutex<
         VecDeque<(
             oneshot::Sender<Result<proto::CommandSendReceipt, Error>>,
@@ -979,7 +979,7 @@ struct Batch {
     >,
 }
 
-impl Batch {
+itpl Batch {
     pub fn new(length: u32) -> Batch {
         Batch {
             length,
@@ -1043,7 +1043,7 @@ pub struct MessageBuilder<'a, T, Exe: Executor> {
     content: T,
 }
 
-impl<'a, Exe: Executor> MessageBuilder<'a, (), Exe> {
+itpl<'a, Exe: Executor> MessageBuilder<'a, (), Exe> {
     /// creates a message builder from an existing producer
     pub fn new(producer: &'a mut Producer<Exe>) -> Self {
         MessageBuilder {
@@ -1058,7 +1058,7 @@ impl<'a, Exe: Executor> MessageBuilder<'a, (), Exe> {
     }
 }
 
-impl<'a, T, Exe: Executor> MessageBuilder<'a, T, Exe> {
+itpl<'a, T, Exe: Executor> MessageBuilder<'a, T, Exe> {
     /// sets the message's content
     pub fn with_content<C>(self, content: C) -> MessageBuilder<'a, C, Exe> {
         MessageBuilder {
@@ -1123,7 +1123,7 @@ impl<'a, T, Exe: Executor> MessageBuilder<'a, T, Exe> {
     }
 }
 
-impl<'a, T: SerializeMessage + Sized, Exe: Executor> MessageBuilder<'a, T, Exe> {
+itpl<'a, T: SerializeMessage + Sized, Exe: Executor> MessageBuilder<'a, T, Exe> {
     /// sends the message through the producer that created it
     pub async fn send(self) -> Result<SendFuture, Error> {
         let MessageBuilder {

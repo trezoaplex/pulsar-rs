@@ -20,7 +20,7 @@ pub struct ServiceDiscovery<Exe: Executor> {
     manager: Arc<ConnectionManager<Exe>>,
 }
 
-impl<Exe: Executor> ServiceDiscovery<Exe> {
+itpl<Exe: Executor> ServiceDiscovery<Exe> {
     pub fn with_manager(manager: Arc<ConnectionManager<Exe>>) -> Self {
         ServiceDiscovery { manager }
     }

@@ -37,7 +37,7 @@ pub struct ConnectionRetryOptions {
     pub keep_alive: Duration,
 }
 
-impl std::default::Default for ConnectionRetryOptions {
+itpl std::default::Default for ConnectionRetryOptions {
     fn default() -> Self {
         ConnectionRetryOptions {
             min_backoff: Duration::from_millis(10),
@@ -60,7 +60,7 @@ pub struct OperationRetryOptions {
     pub max_retries: Option<u32>,
 }
 
-impl std::default::Default for OperationRetryOptions {
+itpl std::default::Default for OperationRetryOptions {
     fn default() -> Self {
         OperationRetryOptions {
             operation_timeout: Duration::from_secs(30),
@@ -87,7 +87,7 @@ pub struct TlsOptions {
     pub tls_hostname_verification_enabled: bool,
 }
 
-impl Default for TlsOptions {
+itpl Default for TlsOptions {
     fn default() -> Self {
         Self {
             certificate_chain: None,
@@ -119,7 +119,7 @@ pub struct ConnectionManager<Exe: Executor> {
     certificate_chain: Vec<native_tls::Certificate>,
 }
 
-impl<Exe: Executor> ConnectionManager<Exe> {
+itpl<Exe: Executor> ConnectionManager<Exe> {
     pub async fn new(
         url: String,
         auth: Option<Arc<Mutex<Box<dyn crate::authentication::Authentication>>>>,

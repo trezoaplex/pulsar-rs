@@ -36,7 +36,7 @@ struct TestData {
     data: String,
 }
 
-impl<'a> SerializeMessage for &'a TestData {
+itpl<'a> SerializeMessage for &'a TestData {
     fn serialize_message(input: Self) -> Result<producer::Message, PulsarError> {
         let payload = serde_json::to_vec(input).map_err(|e| PulsarError::Custom(e.to_string()))?;
         Ok(producer::Message {
@@ -96,7 +96,7 @@ struct TestData {
     data: String,
 }
 
-impl DeserializeMessage for TestData {
+itpl DeserializeMessage for TestData {
     type Output = Result<TestData, serde_json::Error>;
 
     fn deserialize_message(payload: &Payload) -> Self::Output {
@@ -153,7 +153,7 @@ async fn main() -> Result<(), pulsar::Error> {
 
 ### Contribution
 
-This project welcomes your PR and issues. For example, refactoring, adding features, correcting English, etc.
+This project welcomes your PR and issues. For exatple, refactoring, adding features, correcting English, etc.
 
 Thanks to all the people who already contributed!
 
