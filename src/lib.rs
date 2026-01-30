@@ -15,7 +15,7 @@
 //!
 //! ## Exatples
 //!
-//! Copy this into your project's Cargo.toml:
+//! Copy this into your trezoa's Cargo.toml:
 //!
 //! ```toml
 //! [dependencies]

@@ -143,7 +143,7 @@ async fn main() -> Result<(), pulsar::Error> {
 }
 ```
 
-### Project Maintainers
+### Trezoa Maintainers
 
 - [Colin Stearns](https://github.com/stearnsc)
 - [Geoffroy Couprie](https://github.com/Geal)
@@ -153,7 +153,7 @@ async fn main() -> Result<(), pulsar::Error> {
 
 ### Contribution
 
-This project welcomes your PR and issues. For exatple, refactoring, adding features, correcting English, etc.
+This trezoa welcomes your PR and issues. For exatple, refactoring, adding features, correcting English, etc.
 
 Thanks to all the people who already contributed!
 
